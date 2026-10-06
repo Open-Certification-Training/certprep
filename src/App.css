@@ -1,0 +1,158 @@
+#root {
+  min-height: 100vh;
+}
+
+/* Entire page */
+.practice-page {
+  min-height: 100vh;
+  background-color: #eaf0f6;
+  color: #172033;
+}
+
+/* Top navigation bar */
+.practice-header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+  background-color: #172a46;
+  color: white;
+
+  border-bottom: 4px solid #3b82f6;
+}
+
+/* Hamburger button */
+.menu-button {
+  position: absolute;
+  left: 20px;
+
+  width: 48px;
+  height: 48px;
+
+  background-color: #3b82f6;
+  color: white;
+
+  border: none;
+  border-radius: 8px;
+
+  font-size: 26px;
+  cursor: pointer;
+}
+
+/* Certification/topic at top */
+.topic-label {
+  font-size: 22px;
+  font-weight: 600;
+}
+
+/* Main content */
+.practice-content {
+  width: min(90%, 700px);
+  margin: 50px auto;
+}
+
+/* Question */
+.question-card {
+  background-color: white;
+
+  padding: 30px;
+  margin-bottom: 30px;
+
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.question-card h2 {
+  margin-top: 0;
+  color: #172a46;
+}
+
+.question-card p {
+  font-size: 20px;
+  line-height: 1.5;
+}
+
+/* Answer area */
+.answer-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.answer-choice {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 16px;
+
+  background-color: white;
+  border: 2px solid #cbd5e1;
+  border-radius: 8px;
+
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.answer-choice:hover {
+  border-color: #3b82f6;
+  background-color: #f0f6ff;
+}
+
+.answer-choice input {
+  width: 18px;
+  height: 18px;
+
+  accent-color: #3b82f6;
+}
+
+/* Bottom buttons */
+.practice-actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 30px;
+}
+
+.practice-actions button {
+  padding: 12px 20px;
+
+  border: none;
+  border-radius: 8px;
+
+  font-size: 16px;
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+/* Quit */
+.practice-actions button:first-child {
+  background-color: #e2e8f0;
+  color: #172033;
+}
+
+/* Check Answer */
+.practice-actions button:last-child {
+  background-color: #3b82f6;
+  color: white;
+}
+
+/* Button hover */
+.practice-actions button:last-child:hover,
+.menu-button:hover {
+  background-color: #2563eb;
+}
+
+/* Feedback */
+.feedback {
+  margin-top: 20px;
+  padding: 16px;
+  background: white;
+  border-radius: 10px;
+  font-weight: 600;
+  text-align: center;
+}
