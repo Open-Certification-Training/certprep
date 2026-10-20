@@ -4,21 +4,58 @@ import '../App.css'
 type Question = {
   text: string
   options: string[]
-  correctAnswer: string
+  correctAnswers: string[]
 }
 
 type PracticeQuestionProps = {
   question: Question
   topic: string
+  isLastQuestion: boolean
+  onNext: () => void
+  onQuit: () => void
 }
 
-function PracticeQuestion({ question, topic }: PracticeQuestionProps) {
+function PracticeQuestion({
+  question,
+  topic,
+  isLastQuestion,
+  onNext,
+  onQuit
+}: PracticeQuestionProps) {
   const [selectedAnswer, setSelectedAnswer] = useState('')
   const [feedback, setFeedback] = useState('')
+  const [isCorrect, setIsCorrect] = useState(false)
+
+  const handleButtonClick = () => {
+    // If the current question was already answered correctly,
+    // move to the next question.
+    if (isCorrect) {
+      onNext()
+      return
+    }
+
+    // Make sure the user selected an answer.
+    if (!selectedAnswer) {
+      setFeedback('Please select an answer.')
+      return
+    }
+
+    // Check whether the selected answer is correct.
+    if (question.correctAnswers.includes(selectedAnswer)) {
+      setFeedback('Correct!')
+      setIsCorrect(true)
+    } else {
+      setFeedback('Incorrect. Try again.')
+    }
+  }
+
   return (
     <div className="practice-page">
       <header className="practice-header">
-        <button className="menu-button" aria-label="Open menu">
+        <button
+          className="menu-button"
+          aria-label="Open menu"
+        >
           ☰
         </button>
 
@@ -31,45 +68,49 @@ function PracticeQuestion({ question, topic }: PracticeQuestionProps) {
         <div className="question-card">
           <h2>Question</h2>
 
-          <p>
-            {question.text}
-          </p>
+          <p>{question.text}</p>
         </div>
 
         <div className="answer-list">
-        {question.options.map((option) => (
-            <label className="answer-choice" key={option}>
-            <input
+          {question.options.map((option) => (
+            <label
+              className="answer-choice"
+              key={option}
+            >
+              <input
                 type="radio"
                 name="answer"
                 value={option}
-                onChange={() => setSelectedAnswer(option)}
-            />
-            <span>{option}</span>
+                checked={selectedAnswer === option}
+                onChange={() => {
+                  setSelectedAnswer(option)
+                  setFeedback('')
+                }}
+                disabled={isCorrect}
+              />
+
+              <span>{option}</span>
             </label>
-        ))}
+          ))}
         </div>
 
         {feedback && (
-            <div className="feedback">
-              {feedback}
-            </div>
+          <div className="feedback">
+            {feedback}
+          </div>
         )}
 
         <div className="practice-actions">
-          <button>Quit</button>
-          <button
-            onClick={() => {
-                if (!selectedAnswer) {
-                    setFeedback('Please select an answer.');
-                } else if (selectedAnswer === question.correctAnswer) {
-                  setFeedback('Correct!');
-                } else {
-                  setFeedback('Incorrect. Try again.');
-                }
-              }}
-             >
-                Check Answer
+          <button onClick={onQuit}>
+            Quit
+          </button>
+
+          <button onClick={handleButtonClick}>
+            {isCorrect
+              ? isLastQuestion
+                ? 'Finish Practice'
+                : 'Next Question'
+              : 'Check Answer'}
           </button>
         </div>
       </main>
