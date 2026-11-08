@@ -3,13 +3,14 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
-  "scripts": {
-    "dev": "vite",
-    "build": "tsc -b && vite build",
-    "lint": "oxlint",
-    "preview": "vite preview",
-    "sync-questions": "node scripts/sync-questions.mjs"
-  },
+"scripts": {
+  "predev": "node scripts/sync-questions.mjs",
+  "dev": "vite",
+  "prebuild": "node scripts/sync-questions.mjs",
+  "build": "tsc -b && vite build",
+  "lint": "eslint .",
+  "preview": "vite preview"
+},
   "dependencies": {
     "react": "^19.2.8",
     "react-dom": "^19.2.8"

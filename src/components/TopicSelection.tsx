@@ -1,4 +1,6 @@
+
 import { useState } from 'react'
+import NavigationMenu from './NavigationMenu'
 import type {
   QuestionManifest
 } from '../services/questionService'
@@ -6,15 +8,21 @@ import type {
 type TopicSelectionProps = {
   manifest: QuestionManifest
   onSelectTopic: (topicId: string) => void
+  onHome: () => void
+  onCertifications: () => void
+  onProgress: () => void
 }
 
 function TopicSelection({
   manifest,
-  onSelectTopic
+  onSelectTopic,
+  onHome,
+  onCertifications,
+  onProgress
 }: TopicSelectionProps) {
 
   const [openChapter, setOpenChapter] =
-    useState<string | null>('1.0')
+    useState<string | null>(null)
 
   const toggleChapter = (
     chapterId: string
@@ -29,10 +37,21 @@ function TopicSelection({
   return (
     <div className="topic-page">
 
+      {/* Navigation header */}
       <header className="practice-header">
+
+        <div className="topic-navigation-menu">
+          <NavigationMenu
+            onHome={onHome}
+            onCertifications={onCertifications}
+            onProgress={onProgress}
+          />
+        </div>
+
         <div className="topic-label">
           {manifest.certification}
         </div>
+
       </header>
 
       <main className="topic-content">
@@ -66,10 +85,12 @@ function TopicSelection({
                 >
 
                   <button
+                    type="button"
                     className="chapter-button"
                     onClick={() =>
                       toggleChapter(chapter.id)
                     }
+                    aria-expanded={isOpen}
                   >
 
                     <span>
@@ -92,6 +113,7 @@ function TopicSelection({
                         (topic) => (
 
                           <button
+                            type="button"
                             className="topic-button"
                             key={topic.id}
                             onClick={() =>

@@ -1,23 +1,13 @@
-{
-    "meta": {
-        "topic": "monitoring-telemetry",
-        "difficulty": "medium",
-        "description": "Recognizes complementary network telemetry sources.",
-        "questionType": "multiple-select"
-    },
-    "question": [
-        {
-            "text": "An administrator wants to investigate intermittent packet loss and identify traffic patterns. Select two useful sources of monitoring evidence.",
-            "options": [
-                "Packet captures",
-                "Flow records such as NetFlow or IPFIX",
-                "A monitor's screen brightness setting",
-                "A printer's paper tray count"
-            ],
-            "correctAnswers": [
-                "Packet captures",
-                "Flow records such as NetFlow or IPFIX"
-            ]
-        }
-    ]
-}
+[
+  {
+    "questionText": "An administrator wants to investigate intermittent packet loss and identify traffic patterns. Select two useful sources of monitoring evidence.",
+    "answerOptions": [
+      "Packet captures",
+      "Flow records such as NetFlow or IPFIX",
+      "A monitor's screen brightness setting",
+      "A printer's paper tray count"
+    ],
+    "correctAnswers": [0, 1],
+    "difficulty": "medium"
+  }
+]
