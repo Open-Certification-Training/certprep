@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "examId": "network-plus-n10-009",
+  "revision": "preview-1",
+  "questions": [
+    {
+      "id": "preview-gateway",
+      "domain": { "id": "5.0", "title": "Network Troubleshooting" },
+      "objectiveId": "gateways",
+      "objectiveTitle": "Default gateways",
+      "kind": "single-choice",
+      "prompt": "A laptop can reach devices on its local network, but cannot reach a server on another network. Which setting should you check first?",
+      "options": [
+        { "id": "dns-cache", "text": "The local DNS cache" },
+        { "id": "gateway", "text": "The default gateway" },
+        { "id": "hostname", "text": "The switch hostname" },
+        { "id": "display", "text": "The display resolution" }
+      ],
+      "correctOptionIds": ["gateway"],
+      "explanation": "The default gateway provides a route to other networks. If it is missing or incorrect, local communication can still work while traffic to remote networks fails."
+    },
+    {
+      "id": "preview-dns",
+      "domain": { "id": "5.0", "title": "Network Troubleshooting" },
+      "objectiveId": "dns",
+      "objectiveTitle": "DNS resolution",
+      "kind": "single-choice",
+      "prompt": "A website is reachable using its IP address, but not its domain name. Which service should you check first?",
+      "options": [
+        { "id": "dhcp", "text": "DHCP" },
+        { "id": "ntp", "text": "NTP" },
+        { "id": "dns", "text": "DNS" },
+        { "id": "snmp", "text": "SNMP" }
+      ],
+      "correctOptionIds": ["dns"],
+      "explanation": "DNS resolves domain names to IP addresses. If access by IP address works, checking name resolution is a useful starting point."
+    },
+    {
+      "id": "preview-switch",
+      "domain": { "id": "2.0", "title": "Network Implementation" },
+      "objectiveId": "switching",
+      "objectiveTitle": "Switching basics",
+      "kind": "single-choice",
+      "prompt": "Which address does a Layer 2 Ethernet switch use to decide where to forward a frame?",
+      "options": [
+        { "id": "mac", "text": "The destination MAC address" },
+        { "id": "url", "text": "The destination URL" },
+        { "id": "port", "text": "The source port number" },
+        { "id": "gateway", "text": "The default gateway address" }
+      ],
+      "correctOptionIds": ["mac"],
+      "explanation": "An Ethernet switch uses the destination MAC address and its MAC address table to choose an outgoing port."
+    }
+  ]
+}

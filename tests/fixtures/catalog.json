@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "exams": [{
+    "id": "network-plus-n10-009",
+    "title": "Network+",
+    "provider": "CompTIA",
+    "code": "N10-009",
+    "packUrl": "./network-plus-preview-v1.json"
+  }]
+}

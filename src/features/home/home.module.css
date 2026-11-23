@@ -1,0 +1,131 @@
+/* The bottom padding lets the last row scroll clear of the racks (96/360 of their width) on short screens. */
+.layout { inline-size: 100%; max-inline-size: 36rem; margin-inline: auto; padding-block-end: calc(min(36rem, 100vw - var(--space-6)) * 96 / 360 * .85); }
+/* Sits above the racks pinned to the bottom of the screen. */
+.content { position: relative; z-index: 1; display: flex; flex-direction: column; gap: var(--space-4); }
+
+.motd {
+  margin: 0 0 var(--space-2);
+  font: var(--weight-heavy) clamp(1.75rem, 4.5vw, 2.25rem)/1.12 var(--type-heading);
+  letter-spacing: -.045em;
+  overflow-wrap: anywhere;
+}
+.name { white-space: nowrap; }
+
+.exam select { min-block-size: 3.5rem; padding-inline-start: var(--space-4); font: var(--weight-bold) var(--text-lg)/1.25 var(--type-heading); }
+
+/* Practice and Quiz: two square-ish launch tiles. */
+.modes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
+.tile {
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  justify-items: center;
+  align-content: start;
+  gap: var(--space-1);
+  min-block-size: 9.5rem;
+  padding: var(--space-5) var(--space-3);
+  color: var(--ink);
+  text-align: center;
+  text-decoration: none;
+}
+.tileIcon {
+  display: grid;
+  place-items: center;
+  inline-size: 3.25rem;
+  block-size: 3.25rem;
+  margin-block-end: var(--space-2);
+  border-radius: 50%;
+  background: var(--selected-soft);
+  color: var(--selected);
+}
+.tileIcon svg { inline-size: 1.75rem; block-size: 1.75rem; }
+.modes > :nth-child(2) .tileIcon { background: var(--correct-soft); color: var(--correct); }
+.tileLabel { font: var(--weight-bold) var(--text-xl)/1.2 var(--type-heading); letter-spacing: var(--tracking-heading); }
+.tileHint { color: var(--muted); font-size: var(--text-xs); line-height: var(--leading-snug); }
+.tile { font: inherit; cursor: pointer; color: inherit; text-decoration: none; }
+.tile:disabled { cursor: default; }
+.tile:disabled:not([aria-busy]) .tileLabel { color: var(--muted); }
+.spinner { inline-size: 1.5rem; block-size: 1.5rem; border: 2.5px solid currentColor; border-inline-end-color: transparent; border-radius: 50%; animation: home-spin .8s linear infinite; }
+@keyframes home-spin { to { transform: rotate(1turn); } }
+
+
+/* Stat rows: label left, value right. */
+.rows { display: grid; gap: var(--space-4); }
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-block-size: 4.5rem;
+  padding: var(--space-4) var(--space-5);
+  color: var(--ink);
+  text-decoration: none;
+}
+.rowText { display: grid; gap: var(--space-0-5); flex: 1; min-inline-size: 0; }
+.rowLabel { display: inline-flex; align-items: center; gap: var(--space-2); font: var(--weight-bold) var(--text-lg)/1.25 var(--type-heading); }
+.rowLabel svg { flex: none; inline-size: 1.15rem; block-size: 1.15rem; color: var(--muted); }
+.rowHint { color: var(--muted); font-size: var(--text-xs); }
+.rowValue { font: var(--weight-heavy) var(--text-2xl)/1 var(--type-heading); font-variant-numeric: tabular-nums; letter-spacing: var(--tracking-heading); }
+.rowChevron { margin: 0; transform: rotate(-45deg); }
+button.row { inline-size: 100%; font: inherit; text-align: start; cursor: pointer; }
+
+.tile, .rowLink { transition: border-color var(--duration-base) ease-out, transform var(--duration-fast) ease-out, box-shadow var(--duration-fast) ease-out; }
+@media (hover: hover) {
+  .tile:is(:enabled, a):hover, .rowLink:hover { border-color: var(--selected); }
+  .rowLink:hover .rowChevron { color: var(--selected); }
+}
+.tile:is(:enabled, a):active, .rowLink:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--line); }
+@media (prefers-reduced-motion: reduce) { .tile, .rowLink { transition: none; } .tile:is(:enabled, a):active, .rowLink:active { transform: none; } }
+
+
+/* Server racks standing on the footer at the bottom of the page, behind the content. When content runs
+   down into them, their tops fade out so the text stays readable. */
+.illustration {
+  /* Anchored to the page (body is the positioned ancestor), so it scrolls with the footer it stands on. */
+  position: absolute;
+  /* Standing on the site footer. */
+  inset-block-end: var(--footer-block-size);
+  inset-inline-start: 50%;
+  z-index: 0;
+  display: block;
+  inline-size: min(36rem, 100% - var(--space-6));
+  block-size: auto;
+  translate: -50% 0;
+  pointer-events: none;
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 var(--fade, 0%));
+  transition: --fade var(--duration-slow, .3s) ease-out;
+}
+.illustration[data-overlapped] { --fade: 90%; }
+@property --fade { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
+.illustration :global(.rack) { fill: var(--surface); stroke: var(--line); stroke-width: 1.5; }
+.illustration :global(.unit) { fill: var(--paper); stroke: var(--line); }
+.illustration :global(.vent) { stroke: var(--line); stroke-width: 1.5; stroke-dasharray: 2 2; }
+.illustration :global(.led) { fill: var(--line); }
+.illustration :global(.led-on) { fill: var(--action-edge); }
+.illustration :global(.led-link) { fill: var(--choice); }
+.illustration :global(.floor) { stroke: var(--control-border); stroke-width: 1.5; stroke-linecap: round; }
+@media (prefers-reduced-motion: no-preference) {
+  .illustration :global(.led-on) { animation: home-blink 2.4s steps(2, jump-none) infinite; }
+  .illustration :global(.led-link) { animation: home-blink 1.7s steps(2, jump-none) infinite reverse; }
+  @keyframes home-blink { from { opacity: 1; } to { opacity: .35; } }
+}
+
+@media (width <= 24rem) {
+  .modes, .rows { gap: var(--space-3); }
+  .tile { min-block-size: 8rem; }
+  .row { padding-inline: var(--space-4); }
+}
+
+/* Rises in like the onboarding steps: message of the day, exam, then each tile and row in turn.
+   `backwards` (not `both`) so the finished animation doesn't override the tiles' press transform. */
+@media (prefers-reduced-motion: no-preference) {
+  .content > :not(.modes, .rows), .tile, .row { animation: home-rise 420ms var(--ease-out) backwards; }
+  .exam { animation-delay: 60ms; }
+  .modes > :nth-child(1) { animation-delay: 140ms; }
+  .modes > :nth-child(2) { animation-delay: 200ms; }
+  .rows > :nth-child(1) { animation-delay: 260ms; }
+  .rows > :nth-child(2) { animation-delay: 320ms; }
+  .content > :is(p, [role="alert"], [role="status"]) { animation-delay: 380ms; }
+  @keyframes home-rise {
+    from { opacity: 0; transform: translateY(.5rem); }
+    to { opacity: 1; transform: none; }
+  }
+}

@@ -1,0 +1,112 @@
+/* The question screen fills the viewport: the card stretches to the bottom and the
+   action bar is pinned there, so Check / Next sit in the same place on every question. */
+.screen {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-block-size: 0;
+}
+
+.navigation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  margin-block-end: var(--space-3);
+  color: var(--muted);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.navigation strong { color: var(--ink); }
+.exit {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  min-block-size: var(--target-min);
+  border-radius: var(--radius-sm);
+  color: var(--link);
+  font-weight: var(--weight-semibold);
+  text-decoration: none;
+}
+.exit:hover { text-decoration: underline; }
+.tools { display: inline-flex; align-items: center; gap: var(--space-4); }
+/* Timed quiz countdown; turns to the warning color in the last minute. */
+.timer { display: inline-flex; align-items: center; gap: var(--space-1-5); font-variant-numeric: tabular-nums; }
+.timer strong { font-family: var(--type-mono); }
+.timer[data-low] { color: var(--danger); }
+.timer[data-low] strong { color: var(--danger); }
+.shortcuts {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  min-block-size: var(--target-min);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--muted);
+  font-weight: var(--weight-semibold);
+  cursor: pointer;
+}
+.shortcuts:hover { color: var(--link); text-decoration: underline; }
+/* Shortcuts need a keyboard; hide the button on touch-only screens. */
+@media not ((hover: hover) and (pointer: fine)) { .shortcuts { display: none; } }
+.prompt:focus { outline: none; }
+
+.card {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.body {
+  flex: 1;
+  padding: clamp(var(--space-5), 5vw, var(--space-7));
+  padding-block-end: var(--space-6);
+}
+
+.options { gap: var(--space-3); margin-block: var(--space-6) 0; }
+
+.feedback { margin-block-start: var(--space-6); }
+.feedback :global(.answer-feedback) { margin: 0; }
+
+.actionBar {
+  position: sticky;
+  inset-block-end: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4) clamp(var(--space-5), 5vw, var(--space-7));
+  padding-block-end: max(var(--space-4), env(safe-area-inset-bottom));
+  border-block-start: 1px solid var(--line);
+  border-radius: 0 0 var(--radius-panel) var(--radius-panel);
+  background: var(--surface);
+}
+
+/* A fixed width so changing labels (Check answer → Next question → See results) never move the button. */
+.primary {
+  inline-size: min(100%, 12rem);
+  margin-inline-start: auto;
+}
+
+@media (width > 48rem) {
+  .singleLegend {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+.mobileCue { display: none; }
+@media (width <= 48rem) {
+  .mobileCue { display: inline; }
+}
+
+@media (width <= 36rem) {
+  .primary { inline-size: min(100%, 11rem); }
+}

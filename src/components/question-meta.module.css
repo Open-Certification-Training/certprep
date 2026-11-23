@@ -1,0 +1,19 @@
+.meta {
+  /* Anchors the source tooltip to the start of the line so it never runs off a narrow screen. */
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-1-5) var(--space-2);
+  margin-block-start: var(--space-3);
+  color: var(--muted);
+  font-size: var(--text-xs);
+}
+.difficulty, .source { display: inline-flex; align-items: center; gap: var(--space-1-5); font-weight: var(--weight-medium); white-space: nowrap; }
+.divider, .estimate { color: var(--muted); font-weight: var(--weight-regular); }
+.bars { height: .875rem; }
+.bars > span { background: var(--line); }
+.bars > .active { background: currentColor; }
+.contribute { color: var(--link); font-weight: var(--weight-medium); }
+.meta :global(.info-tip) { position: static; }
+.meta :global(.info-tip-text) { inset-inline-start: 0; translate: none; }

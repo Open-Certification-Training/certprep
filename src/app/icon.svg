@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- The small logo drawing from src/components/brand/logo.tsx, with fixed light-theme colors. -->
+  <rect width="32" height="32" rx="9" fill="#17202b"/>
+  <rect x="10" y="8" width="16" height="12" rx="3" fill="#f3f5f8" opacity=".45"/>
+  <rect x="6" y="12" width="16" height="12" rx="3" fill="#17202b" stroke="#17202b" stroke-width="4"/>
+  <rect x="6" y="12" width="16" height="12" rx="3" fill="#f3f5f8"/>
+  <path d="M10.6 18.1l2.4 2.4 4.6-5" fill="none" stroke="#17202b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

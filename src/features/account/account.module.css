@@ -1,0 +1,41 @@
+.form, .recovery { display: grid; gap: var(--space-4); min-inline-size: 0; }
+.recovery h2 { margin: 0; font: var(--weight-bold) var(--text-lg)/1.3 var(--type-heading); }
+
+.lede, .hint, .switch { margin: 0; color: var(--muted); line-height: var(--leading-body); }
+.lede { font-size: var(--text-md); }
+.hint, .switch { font-size: var(--text-sm); }
+.switch :global(.button-text) { min-block-size: var(--target-min); padding-inline: 0; font-size: inherit; }
+
+.field { display: grid; gap: var(--space-1-5); min-inline-size: 0; }
+.field label { font: var(--weight-bold) var(--text-base)/1.4 var(--type-heading); }
+.code { font-family: var(--type-mono); letter-spacing: .06em; text-transform: uppercase; }
+
+.error { margin: 0; padding: var(--space-3) var(--space-4); }
+
+.buttons { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-4); }
+
+.codeBox {
+  display: block;
+  padding: var(--space-4);
+  border: 1px dashed var(--control-border);
+  border-radius: var(--radius-control);
+  background: var(--paper);
+  font: var(--weight-bold) clamp(1rem, 4.2vw, 1.375rem)/1.3 var(--type-mono);
+  letter-spacing: .08em;
+  text-align: center;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
+.confirm { display: flex; align-items: flex-start; gap: var(--space-2); font-size: var(--text-md); line-height: 1.4; cursor: pointer; }
+.confirm input { inline-size: 1.125rem; block-size: 1.125rem; margin: .1rem 0 0; flex: none; }
+
+/* Account page */
+.page { display: grid; gap: var(--space-5); max-inline-size: 40rem; margin-inline: auto; }
+.page h1 { margin: 0; font: var(--weight-heavy) clamp(1.875rem, 4vw, 2.5rem)/1.1 var(--type-heading); letter-spacing: -.045em; }
+.section { display: grid; gap: var(--space-4); }
+.section h2 { margin: 0; font: var(--weight-bold) var(--text-xl, 1.3125rem)/1.3 var(--type-heading); }
+.list { display: grid; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.list li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-4); padding-block: var(--space-2); border-block-end: 1px solid var(--line); }
+.meta { color: var(--muted); font-size: var(--text-sm); }
+.status { margin: 0; color: var(--muted); font-size: var(--text-sm); }

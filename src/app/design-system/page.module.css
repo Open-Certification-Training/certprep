@@ -1,0 +1,65 @@
+.intro { max-inline-size: var(--measure); margin-block-end: var(--space-6); }
+.intro p { margin-block-start: var(--space-3); color: var(--muted); }
+.section { display: grid; gap: var(--space-4); margin-block-end: var(--space-7); }
+.section > h2 { padding-block-end: var(--space-2); border-block-end: 1px solid var(--line); }
+.section h3 { font-size: var(--text-base); letter-spacing: normal; }
+.note { color: var(--muted); font-size: var(--text-sm); }
+
+.swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: var(--space-3); }
+.swatch { display: grid; gap: var(--space-1); font-size: var(--text-xs); }
+.swatch span:first-child { block-size: 3.5rem; border: 1px solid var(--line); border-radius: var(--radius-control); }
+.swatch code { color: var(--ink); font-size: var(--text-xs); }
+.swatch small { color: var(--muted); }
+
+.rows { display: grid; gap: var(--space-2); }
+.row { display: grid; grid-template-columns: 9rem minmax(0, 1fr); align-items: center; gap: var(--space-4); }
+.row > code { color: var(--muted); font-size: var(--text-xs); }
+.typeSample { font-family: var(--type-heading); font-weight: var(--weight-bold); line-height: var(--leading-heading); overflow-wrap: anywhere; }
+
+.spaceBar { block-size: var(--space-4); background: var(--action-edge); border-radius: 2px; }
+.shapes { display: flex; flex-wrap: wrap; gap: var(--space-4); }
+.shape { display: grid; place-items: center; inline-size: 7rem; block-size: 5rem; padding: var(--space-2); border: 1px solid var(--line); background: var(--surface); font-size: var(--text-xs); text-align: center; }
+
+.cluster { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+.choices { display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: var(--space-2); }
+.choices label { display: flex; align-items: center; gap: var(--space-3); min-block-size: 3.25rem; padding: var(--space-3) var(--space-4); }
+.choices input { margin: 0; }
+.numberChoice { inline-size: var(--target-min); min-block-size: var(--target-min); font-weight: var(--weight-semibold); }
+.select { inline-size: min(100%, 20rem); }
+.tableWrap { overflow-x: auto; }
+.table { inline-size: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+.table th, .table td { padding: var(--space-2) var(--space-3); border-block-start: 1px solid var(--line); text-align: start; vertical-align: top; }
+.table thead th { color: var(--muted); font-weight: var(--weight-semibold); }
+
+.logoGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: var(--space-3); }
+.logoTile {
+  display: grid;
+  align-content: space-between;
+  justify-items: start;
+  gap: var(--space-5);
+  min-block-size: 9rem;
+  margin: 0;
+  padding: var(--space-5);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--paper);
+  color: var(--ink);
+}
+.logoTile figcaption { color: var(--muted); font-size: var(--text-xs); }
+/* Light and dark tiles re-apply .certprep-theme with data-theme, so every token is declared again for that scheme. */
+.logoOnBrand { border-color: var(--action-edge); background: var(--action); color: var(--action-ink); }
+.logoOnBrand :global(.logo) { color: var(--action-ink); }
+.logoOnBrand figcaption { color: var(--action-ink); }
+.clearSpace { padding: 20px; outline: 1px dashed var(--control-border); outline-offset: -1px; background: repeating-linear-gradient(45deg, transparent 0 6px, var(--selected-soft) 6px 8px); }
+.clearSpace :global(.logo) { background: var(--paper); }
+.rules { display: grid; align-content: start; gap: var(--space-2); font-size: var(--text-sm); }
+.rules p { margin: 0; }
+.rules a { color: var(--link); font-weight: var(--weight-semibold); }
+.optionName { display: block; margin-block-end: var(--space-1); color: var(--ink); font-size: var(--text-sm); }
+.construction { display: block; inline-size: min(100%, 10rem); block-size: auto; color: var(--ink); }
+.sizeRow { display: flex; flex-wrap: wrap; align-items: end; gap: var(--space-4); color: var(--muted); font-size: var(--text-2xs); }
+.sizeRow > span { display: grid; justify-items: center; gap: var(--space-1); }
+@media (width > 48rem) { .logoTileWide { grid-column: span 2; } }
+.alternatives > summary { display: flex; align-items: center; gap: var(--space-2); inline-size: fit-content; min-block-size: var(--target-min); color: var(--link); font-weight: var(--weight-semibold); list-style: none; }
+.alternatives > summary::-webkit-details-marker { display: none; }
+.alternatives > .note { margin-block: var(--space-2) var(--space-4); }

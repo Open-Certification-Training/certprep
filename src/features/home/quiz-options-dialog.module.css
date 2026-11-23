@@ -1,0 +1,20 @@
+.dialog { inline-size: min(100% - var(--space-6), 30rem); }
+.form { display: grid; gap: var(--space-6); }
+
+.field { display: grid; gap: var(--space-2-5); min-inline-size: 0; margin: 0; padding: 0; border: 0; }
+.field legend { margin-block-end: var(--space-2-5); padding: 0; font: var(--weight-bold) var(--text-lg)/1.3 var(--type-heading); }
+
+/* The shared segmented pill, stretched to the dialog's width with equal items. */
+.choices { display: grid; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; inline-size: 100%; }
+.choices :global(.segmented-item) { padding-inline: var(--space-1); white-space: nowrap; }
+
+.hint { margin: 0; color: var(--muted); font-size: var(--text-sm); line-height: var(--leading-snug); }
+
+.actions { display: flex; justify-content: flex-end; }
+.actions :global(.button) { min-inline-size: 10rem; }
+
+@media (width <= 24rem) {
+  /* Six time options don't fit on one row on small phones. */
+  .choices { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .actions :global(.button) { inline-size: 100%; }
+}
