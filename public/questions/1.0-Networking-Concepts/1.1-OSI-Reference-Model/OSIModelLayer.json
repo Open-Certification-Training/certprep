@@ -1,8 +1,0 @@
-[
-  {
-    "questionText": "A network administrator is troubleshooting an issue involving IP addresses and determining how packets should be routed between different networks. Which OSI model layer is primarily responsible for these functions?",
-    "answerOptions": ["Data Link", "Transport", "Network", "Session"],
-    "correctAnswers": [2],
-    "difficulty": "medium"
-  }
-]

@@ -1,8 +1,0 @@
-[
-  {
-    "questionText": "In which topology do endpoint devices connect to a central switch or other central device?",
-    "answerOptions": ["Bus", "Ring", "Star", "Full mesh"],
-    "correctAnswers": [2],
-    "difficulty": "easy"
-  }
-]

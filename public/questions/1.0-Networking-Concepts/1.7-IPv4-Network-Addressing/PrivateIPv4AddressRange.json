@@ -1,8 +1,0 @@
-[
-  {
-    "questionText": "Which IPv4 address is within a private RFC 1918 range?",
-    "answerOptions": ["8.8.8.8", "172.20.14.5", "198.51.100.7", "224.0.0.5"],
-    "correctAnswers": [1],
-    "difficulty": "medium"
-  }
-]

@@ -1,8 +1,0 @@
-[
-  {
-    "questionText": "Which TWO protocols are commonly used for secure remote administration or encrypted management? Select two.",
-    "answerOptions": ["SSH", "HTTPS", "Telnet", "TFTP"],
-    "correctAnswers": [0, 1],
-    "difficulty": "medium"
-  }
-]

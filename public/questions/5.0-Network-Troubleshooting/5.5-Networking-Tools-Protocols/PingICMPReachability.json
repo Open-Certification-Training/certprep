@@ -1,8 +1,0 @@
-[
-  {
-    "questionText": "Which command-line utility commonly uses ICMP echo requests to test basic IP reachability?",
-    "answerOptions": ["ping", "nslookup", "netstat", "hostname"],
-    "correctAnswers": [0],
-    "difficulty": "easy"
-  }
-]

@@ -1,8 +1,0 @@
-[
-  {
-    "questionText": "Which TCP port is commonly used by HTTPS?",
-    "answerOptions": ["21", "53", "80", "443"],
-    "correctAnswers": [3],
-    "difficulty": "easy"
-  }
-]

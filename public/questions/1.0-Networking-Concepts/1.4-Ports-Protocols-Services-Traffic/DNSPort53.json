@@ -1,8 +1,0 @@
-[
-  {
-    "questionText": "Which port is associated with DNS queries in its traditional operation?",
-    "answerOptions": ["22", "25", "53", "3389"],
-    "correctAnswers": [2],
-    "difficulty": "easy"
-  }
-]

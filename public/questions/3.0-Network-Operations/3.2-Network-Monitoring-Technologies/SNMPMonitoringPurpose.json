@@ -1,8 +1,0 @@
-[
-  {
-    "questionText": "Which protocol is commonly used by a network management system to poll devices for interface counters and operational status?",
-    "answerOptions": ["SNMP", "SMTP", "SFTP", "SIP"],
-    "correctAnswers": [0],
-    "difficulty": "easy"
-  }
-]

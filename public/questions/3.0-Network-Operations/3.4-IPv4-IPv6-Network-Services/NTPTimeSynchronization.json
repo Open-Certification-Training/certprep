@@ -1,8 +1,0 @@
-[
-  {
-    "questionText": "Which service helps synchronize clocks on network devices and servers?",
-    "answerOptions": ["NTP", "DHCP", "TFTP", "ARP"],
-    "correctAnswers": [0],
-    "difficulty": "easy"
-  }
-]

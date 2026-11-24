@@ -1,8 +1,0 @@
-[
-  {
-    "questionText": "Which service automatically provides hosts with IP configuration such as an address, subnet mask, gateway, and DNS server?",
-    "answerOptions": ["DHCP", "DNS", "NTP", "SSH"],
-    "correctAnswers": [0],
-    "difficulty": "easy"
-  }
-]

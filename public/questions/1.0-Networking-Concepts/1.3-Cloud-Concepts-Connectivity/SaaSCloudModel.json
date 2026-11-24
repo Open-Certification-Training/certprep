@@ -1,8 +1,0 @@
-[
-  {
-    "questionText": "A business accesses its email and collaboration suite through a browser. The provider manages the application and underlying infrastructure. Which cloud service model is this?",
-    "answerOptions": ["IaaS", "PaaS", "SaaS", "On-premises hosting"],
-    "correctAnswers": [2],
-    "difficulty": "easy"
-  }
-]
